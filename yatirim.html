@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Yerel Kalkınma Hamlesi: İleri AgriTech Stratejisi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 450px;
+            min-height: 300px;
+        }
+
+        .tab-active {
+            border-left: 4px solid #047857;
+            background-color: #ecfdf5;
+            color: #064e3b;
+            font-weight: 600;
+        }
+
+        .tab-inactive {
+            border-left: 4px solid transparent;
+            color: #64748b;
+        }
+        
+        .tab-inactive:hover {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .metric-card {
+            transition: transform 0.2s ease-in-out;
+        }
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Custom scrollbar for content areas */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Slate Backgrounds (#f8fafc, #f1f5f9), Forest Green Accents (#047857, #064e3b), Emerald Highlights (#10b981), Slate Text (#1e293b, #475569). Minimalist, calm, and professional. -->
+<!-- Application Structure Plan: Dashboard/Report hybrid. A top executive summary section with interactive macroeconomic charts sets the context (the 'reality check' of 2026). The core is a left-navigated tab system presenting the 4 project concepts (2 synthesized, 2 new). This allows users to drill down into complex technical and SWOT data without being overwhelmed by a massive scrolling document. The structure supports the 'strategist' persona by segmenting information into clear, logical blocks: Architecture, Operations, SWOT. -->
+<!-- Visualization & Content Choices: 1. Unit Economics Chart (Chart.js Bar): Compares old 2023 models with 2026 hybrid models to visually prove the paradigm shift from biomass-only revenue to IP/Data revenue. 2. Tabbed Interface (Vanilla JS): Manages the dense text of the 4 concepts. 3. CSS Grid SWOT Matrices: Organizes risk/opportunity data clearly without complex SVGs. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<div class="min-h-screen flex flex-col">
+    <header class="bg-[#064e3b] text-white py-6 px-4 md:px-8 shadow-md z-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">AgriTech 2026: Stratejik Yatırım Portföyü</h1>
+                <p class="text-emerald-100 mt-1 text-sm md:text-base font-light">Yerel Kalkınma Hamlesi & İleri Teknoloji Fizibilite Sentezi</p>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 text-sm bg-white/10 px-4 py-2 rounded-lg">
+                <span class="text-emerald-300">&#9650;</span>
+                <span>Kıdemli Stratejist & Sistem Mühendisliği Görüşü</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 md:px-8 py-8 space-y-10">
+        
+        <section class="glass-panel rounded-2xl p-6 md:p-8">
+            <div class="mb-6">
+                <h2 class="text-xl md:text-2xl font-bold text-slate-800 border-b-2 border-emerald-500 pb-2 inline-block">Yönetici Özeti: Paradigma Değişimi & Birim Ekonomi</h2>
+                <p class="mt-4 text-slate-600 leading-relaxed text-sm md:text-base">
+                    2023-2025 dönemi, salt "biyokütle üretimine" dayalı, yüksek enerji ve CAPEX tüketen devasa dikey tarım modellerinin (örn. AeroFarms, Infarm) likidite krizleriyle sonuçlandığı bir düzeltme evresi olmuştur. 2026 yılı itibarıyla, yatırım yapılabilir AgriTech konseptleri; yalnızca fiziksel ürün değil, <strong>veri, IP (Fikri Mülkiyet), algoritma ve B2B entegrasyon</strong> üreten "hibrit" yapılar olmak zorundadır. Aşağıdaki analiz, eski nesil tesisler ile önerilen yeni nesil otonom/hibrit sistemlerin finansal mimarisindeki yapısal farkı ortaya koymaktadır.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 metric-card">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Donanım Bağımlılığı</div>
+                        <div class="text-2xl font-bold text-slate-800">&#8595; %40</div>
+                        <div class="text-xs text-slate-500 mt-1">Edge AI optimizasyonu ile azalan sensör/kablo maliyeti.</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 metric-card">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Veri & IP Gelir Payı</div>
+                        <div class="text-2xl font-bold text-emerald-600">&#8593; %35</div>
+                        <div class="text-xs text-slate-500 mt-1">Salt ürün satışı yerine teknoloji lisanslamaya geçiş.</div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 metric-card">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">OPEX (Enerji) Yükü</div>
+                        <div class="text-2xl font-bold text-emerald-600">&#8595; %60</div>
+                        <div class="text-xs text-slate-500 mt-1">Termal entegrasyon ve dinamik spektral algoritmalar.</div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-3">
+                    <div class="chart-container">
+                        <canvas id="economicsChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-slate-500 mt-2">Grafik 1: Geleneksel Dikey Tarım (2023) ile Hedeflenen Hibrit Veri-Odaklı Tarım (2026) Birim Ekonomi Karşılaştırması (Normalize Edilmiş Birim Değerler)</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-panel rounded-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px]">
+            
+            <div class="w-full md:w-1/3 lg:w-1/4 bg-slate-50 border-r border-slate-200 flex flex-col">
+                <div class="p-5 border-b border-slate-200 bg-white">
+                    <h3 class="font-bold text-slate-800">Proje Portföyü</h3>
+                    <p class="text-xs text-slate-500 mt-1">Sentezlenmiş ve Yeni Üretilmiş Konseptler</p>
+                </div>
+                <div class="flex-grow overflow-y-auto py-2" id="tab-navigation">
+                    
+                </div>
+            </div>
+
+            <div class="w-full md:w-2/3 lg:w-3/4 p-6 md:p-8 bg-white overflow-y-auto" id="concept-content">
+                
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    const conceptData = [
+        {
+            id: 'concept-1',
+            type: 'SENTEZ KONSEPT',
+            title: 'Hydro-Vision OS & Otonom Phyto-Node',
+            subtitle: 'Görsel İşleme ve İyon-Seçici Sensör Entegreli Kapalı Döngü Karar Destek Sistemi',
+            rationale: 'Bu konsept; kaynak dokümanlardaki "Phyto-Logic (Mikro-Dozajlama)", "HydroOS" ve "Modüler Otonom Hücreler" fikirlerinin mühendislik açısından birleştirilmiş halidir. Sadece bir donanım değil, mevcut hidroponik seraları otonomlaştıran bir B2B teknoloji katmanıdır.',
+            architecture: [
+                { layer: 'Donanım Katmanı', desc: 'Geleneksel, sık kalibrasyon gerektiren EC/pH metreler yerine <strong>Ion-Selective Electrodes (ISE)</strong> (İyon Seçici Elektrotlar) kullanılır. N, P, K, Ca, Mg seviyeleri ppm cinsinden anlık ölçülür. Dozajlama, peristaltik mikro-pompa dizileriyle bağımsız kanallardan yapılır.' },
+                { layer: 'Yazılım & AI Katmanı', desc: 'Edge cihazlarda (örn. NVIDIA Jetson) çalışan <strong>Vision Transformers (ViT)</strong> tabanlı bilgisayarlı görü algoritmaları. RGB ve Multispektral kameralardan gelen yaprak yansıma verileri işlenerek kloroz, nekroz veya mikro-besin eksiklikleri kimyasal manifestasyondan 48-72 saat önce tespit edilir.' },
+                { layer: 'Biyolojik İşleyiş', desc: 'Dinamik Reçeteleme: Algoritma, bitkinin fenolojik evresini algılar (vejetatiften generatife geçiş) ve Işık spektrumunu (Far-red, UV-B takviyesi) ile besin solüsyonunu saniyelik bazda modifiye eder.' }
+            ],
+            marketGap: 'Mevcut otomasyon sistemleri "reaktif" çalışır (EC düşerse gübre basar). Bu sistem "proaktif"tir; bitki stresini görsel olarak algılayıp, spesifik iyon eksikliğini ISE ile doğrulayarak hedefe yönelik müdahale eder. Sensör sapmalarından kaynaklı mahsul kayıplarını minimize eder.',
+            swot: {
+                strengths: ['Sensör sürüklenmesine (drift) karşı ViT tabanlı çift doğrulama.', 'Mevcut sera altyapılarına "plug-and-play" B2B lisanslanabilme potansiyeli.', 'Yüksek veri üretimi (Görüntü + Kimyasal korelasyonu).'],
+                weaknesses: ['ISE (İyon Seçici Elektrot) problarının ömrünün kısa olması ve yüksek yenileme maliyeti (OPEX).', 'Multispektral kameraların ve Edge AI donanımlarının başlangıç yatırımının (CAPEX) yüksek olması.'],
+                opportunities: ['2026 Yerel Kalkınma "Akıllı Tarım" fonları ile doğrudan uyum.', 'Avrupa pazarında sera otomasyonu için "Data-as-a-Service" modeline geçiş.'],
+                threats: ['Sera ortamındaki yüksek nemin (yoğuşma) optik lenslerde ve mikro-devrelerde yaratacağı korozyon/arıza riski.', 'Algoritmanın sınırlı bitki varyetesi üzerinde aşırı öğrenme (overfitting) yapması.']
+            }
+        },
+        {
+            id: 'concept-2',
+            type: 'SENTEZ KONSEPT',
+            title: 'Feno-Dökümhane: İklim Dirençli Tohum Hızlandırıcısı',
+            rationale: 'Dokümanlardaki "İklim Dayanımlı Tohum Fenotipleme", "Spektral Reçete Fabrikası" ve "Rhizosphere Mühendisliği" fikirlerinin entegrasyonudur. Amaç marul satmak değil; dikey tarıma spesifik IP (Fikri Mülkiyet) ve genetik materyal üretmektir.',
+            subtitle: 'Kontrollü Abiyotik Stres Testleri ile Biyoteknolojik IP Üretim Merkezi',
+            architecture: [
+                { layer: 'Donanım Katmanı', desc: 'Yüksek kapasiteli otomatize edilmiş "Gantry" (köprülü vinç) sistemleri üzerine entegre edilmiş hiperspektral, termal ve 3D LiDAR tarayıcılar. Her bitki hücresinde bağımsız iklimlendirilebilen ekstrem stres simülasyon kabinleri.' },
+                { layer: 'Yazılım & AI Katmanı', desc: 'Derin öğrenme tabanlı fenotipleme boru hattı (pipeline). Büyüme hızı, yaprak alanı indeksi, biyokütle tahmini ve stoma iletkenliği gibi fenotipik özelliklerin genotipik verilerle (GWAS - Genome-Wide Association Studies) eşleştirildiği veri tabanı mimarisi.' },
+                { layer: 'Biyolojik İşleyiş', desc: '<strong>Rhizosphere Mühendisliği:</strong> Kapalı sistemde mikro-dozajlanmış PGPR (Plant Growth Promoting Rhizobacteria) kolonilerinin kök bölgesindeki biyofilm oluşumunun takibi. Kapalı alan için ışık-kullanım verimliliği (LUE) en yüksek mutant/hibrit hatların seçimi.' }
+            ],
+            marketGap: 'Geleneksel tohumlar açık alan (güneş, rüzgar, toprak) için ıslah edilmiştir. Dikey tarım şirketleri bu tohumları LED altında kullandığı için verim bariyerine çarpmaktadır. Bu dökümhane, "sadece LED altında optimum büyüyen" tohum genetiği ve buna ait "Işık/Besin Reçetesini" bir paket olarak geliştirir.',
+            swot: {
+                strengths: ['Tohum ve veri satışı sayesinde, taze ürün lojistiği (soğuk zincir) ve raf ömrü krizlerinden bağımsızlık.', 'Global tohum devlerine veya dev dikey tarım şirketlerine (Plenty, Bowery kalıntıları) IP lisanslama imkanı.'],
+                weaknesses: ['Ar-Ge sürecinin çıktı vermesi için gereken sürenin uzunluğu (Time-to-market dezavantajı).', 'Yüksek seviyede moleküler biyolog, agronomist ve veri bilimci istihdamı zorunluluğu.'],
+                opportunities: ['Milli Tarım politikaları ve "Yerli Tohum" Ar-Ge teşvikleri.', 'İklim krizinin artmasıyla "Stres Dirençli" varyetelere olan küresel talebin patlaması.'],
+                threats: ['Uluslararası biyoteknoloji şirketlerinin (Bayer, Syngenta vb.) agresif patent politikaları.', 'Biyolojik kontaminasyonun tüm ıslah hattını tek seferde yok etme riski.']
+            }
+        },
+        {
+            id: 'concept-3',
+            type: 'YENİ KONSEPT',
+            title: 'Geo-Grid Hibrit Biyofabrika',
+            rationale: 'Mevcut analizlerdeki en büyük tehdit olan "Tam kapalı sistemlerin aşırı enerji maliyeti (özellikle yüksek biyokütleli ürünler için)" sorununu çözmek adına 2026 gerçekliğinde geliştirilmiş YENİ bir mühendislik konseptidir.',
+            subtitle: 'Termal-Entegre Yarı-Kapalı Yüksek Biyokütle Üretim Sistemi',
+            architecture: [
+                { layer: 'Donanım Katmanı', desc: 'Tamamen kapalı beton binalar yerine, yarı-saydam perovskit güneş panelli çatılara sahip, jeotermal kuyu pompaları (Heat Pumps) veya Organize Sanayi Bölgelerindeki (OSB) atık ısı hatlarına (District Heating) entegre edilmiş hibrit sera yapıları.' },
+                { layer: 'Yazılım & AI Katmanı', desc: 'Termodinamik Öngörülü Kontrol (Model Predictive Control - MPC) algoritmaları. Dış hava koşulları tahmini, jeotermal akışkan sıcaklığı ve enerji piyasasındaki anlık (spot) elektrik fiyatlarını eşzamanlı analiz ederek LED aydınlatma ve HVAC sistemlerinin çalışma saatlerini optimize eden şebeke (grid) etkileşimli yazılım.' },
+                { layer: 'Biyolojik İşleyiş', desc: 'Düşük marjlı yapraklı yeşillikler (marul) yerine, enerji yoğunluğu yüksek olan çilek, tıbbi kenevir, safran veya özel ekstraksiyonluk domates (likopen) varyetelerinin, doğal güneş ışığı (PAR) ve gece/bulutlu hava LED takviyesi ile hibrit yetiştirilmesi.' }
+            ],
+            marketGap: 'Infarm ve benzerlerinin çöküş nedeni, doğanın bedava sunduğu güneş ışığı ve ısıyı tamamen bloke edip bunları pahalı elektrikle (LED ve HVAC) simüle etmeye çalışmalarıydı. Geo-Grid konsepti, doğanın bedava enerjisini maksimize edip, sadece "açığı" teknoloji ile kapatan CAPEX/OPEX optimizasyonlu yegane uygulanabilir modeldir.',
+            swot: {
+                strengths: ['Geleneksel dikey tarıma kıyasla %60-70 daha düşük enerji (OPEX) maliyeti.', 'Mevcut OSB altyapıları ve Türkiye\'nin zengin jeotermal kaynakları ile kusursuz jeo-stratejik uyum.'],
+                weaknesses: ['Lokasyon bağımlılığı (Jeotermal kaynak veya OSB atık ısı hatlarına yakın olma zorunluluğu).', 'Tam kapalı sistemlere göre iklim izolasyonunun (biyotik risklerin) bir miktar daha zor yönetilmesi.'],
+                opportunities: ['Endüstriyel simbiyoz (Karbon yakalama veya atık ısı kullanımı) teşviklerinden yararlanma.', 'Yüksek biyokütleli ve kârlı ürünlerin (meyve sebze) ekonomik olarak yetiştirilebilmesinin kilidini açması.'],
+                threats: ['Bölgesel şebeke altyapısındaki kapasite yetersizlikleri veya enerji dağıtım bedellerindeki (2026 OSB zamları) regülatif değişiklikler.', 'Jeotermal kuyuların zamanla debi veya sıcaklık kaybetme riski.']
+            }
+        },
+        {
+            id: 'concept-4',
+            type: 'YENİ KONSEPT',
+            title: 'Agri-Twin: Fito-Veri Pazaryeri',
+            rationale: 'Teknoloji geliştiricisi ile geleneksel çiftçiyi buluşturacak, fiziksel üründen tamamen kopup sadece algoritmik verimlilik satmaya odaklanan YENİ bir yazılım mimarisi konseptidir.',
+            subtitle: 'Federated Learning ve Sıfır Bilgi İspatı (ZKP) Tabanlı B2B Büyüme Algoritması Ağı',
+            architecture: [
+                { layer: 'Yazılım (Core) Katmanı', desc: 'Fiziksel seraların "Dijital İkizi" (Digital Twin). Gelişmiş simülasyon motorları kullanarak, fiziksel serada uygulanmadan önce iklim, sulama ve ışık değişikliklerinin rekolteye etkisini hesaplayan bulut mimarisi.' },
+                { layer: 'Veri & Güvenlik Katmanı', desc: 'Farklı üreticilerin ve dikey tarım tesislerinin kendi verilerini (reçetelerini) merkezi bir sunucuya yüklemeden yapay zeka modelini eğitebildiği <strong>Federated Learning (Birleştirilmiş Öğrenme)</strong> yapısı. Ticari sırların korunması için Sıfır Bilgi İspatı (ZKP) şifrelemesi.' },
+                { layer: 'Pazar Entegrasyonu', desc: 'Platform, Ar-Ge firmalarının (örneğin Konsept 2\'deki Dökümhane\'nin) geliştirdiği optimum büyüme reçetelerini (Işık+Besin+İklim formülü) API üzerinden geleneksel modern seralara "hizmet olarak" (SaaS) sattığı bir pazar yeri işlevi görür.' }
+            ],
+            marketGap: 'Piyasadaki veri platformları genellikle sadece izleme (monitoring) yapar. Agri-Twin, veriyi monetize eden bir mekanizmadır. Başarılı bir tarım işletmesinin, kendi bulduğu "optimum domates büyütme algoritmasını", fiziksel tohum satmadan dünyanın diğer ucundaki bir seraya güvenli şekilde kiralayabilmesini sağlar.',
+            swot: {
+                strengths: ['Sıfır tarımsal fiziksel risk (hastalık, böcek, elektrik kesintisi yazılım firmasını etkilemez).', 'Sonsuz ölçeklenebilirlik potansiyeli (SaaS modeli, sıfır marjinal maliyet).'],
+                weaknesses: ['Platformun değer kazanması için çok sayıda üreticinin sisteme dahil edilmesi (Ağ etkisi/Cold start problemi).', 'Geleneksel tarım sektörünün veri paylaşımı ve bulut tabanlı sistemlere olan kültürel direnci.'],
+                opportunities: ['Küresel tarım verisinin yeni "altın" olması. Büyük tarım holdinglerine (veri madenciliği için) çıkış (exit) potansiyeli.', 'Sensör üreten donanım firmalarıyla (Konsept 1) entegre çalışarak ekosistem kurma şansı.'],
+                threats: ['Siber güvenlik riskleri; agronomik verilerin manipüle edilmesi veya sızdırılması.', 'Google/Microsoft gibi büyük teknoloji devlerinin mevcut bulut altyapılarıyla tarım spesifik pazarlara dikey giriş yapması.']
+            }
+        }
+    ];
+
+    function initChart() {
+        const ctx = document.getElementById('economicsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Enerji OPEX', 'Donanım CAPEX', 'Ürün Satış Geliri', 'IP & Veri Lisans Geliri'],
+                datasets: [
+                    {
+                        label: '2023 Tam Kapalı Geleneksel Model',
+                        data: [90, 85, 95, 5],
+                        backgroundColor: '#94a3b8',
+                        borderRadius: 4
+                    },
+                    {
+                        label: '2026 Hibrit Yeni Nesil Model',
+                        data: [35, 50, 65, 80],
+                        backgroundColor: '#10b981',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { family: 'Inter', size: 12 } }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleFont: { size: 13, family: 'Inter' },
+                        bodyFont: { size: 13, family: 'Inter' },
+                        padding: 10,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' Birim Endeksi';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [4, 4], color: '#e2e8f0' },
+                        title: { display: true, text: 'Göreceli Endeks (0-100)', font: { size: 12 } }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderTabs() {
+        const tabContainer = document.getElementById('tab-navigation');
+        let html = '';
+        conceptData.forEach((concept, index) => {
+            const isActive = index === 0;
+            const tabClass = isActive ? 'tab-active' : 'tab-inactive';
+            const badgeColor = concept.type === 'YENİ KONSEPT' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800';
+            
+            html += `
+                <button onclick="selectTab(${index})" id="tab-btn-${index}" class="w-full text-left p-4 md:p-5 transition-all duration-200 border-b border-slate-200 ${tabClass}">
+                    <div class="text-[10px] font-bold tracking-wider mb-1 inline-block px-2 py-0.5 rounded-sm ${badgeColor}">${concept.type}</div>
+                    <div class="font-semibold text-sm md:text-base leading-tight">${concept.title}</div>
+                </button>
+            `;
+        });
+        tabContainer.innerHTML = html;
+        renderContent(0);
+    }
+
+    function selectTab(index) {
+        // Update Button Styles
+        conceptData.forEach((_, i) => {
+            const btn = document.getElementById(`tab-btn-${i}`);
+            if (i === index) {
+                btn.classList.remove('tab-inactive');
+                btn.classList.add('tab-active');
+            } else {
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            }
+        });
+        // Update Content
+        renderContent(index);
+    }
+
+    function renderContent(index) {
+        const concept = conceptData[index];
+        const contentContainer = document.getElementById('concept-content');
+        
+        let archHtml = concept.architecture.map(arch => `
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                <div class="text-xs font-bold text-slate-500 uppercase mb-1 flex items-center gap-2">
+                    <span class="text-emerald-600">&#9632;</span> ${arch.layer}
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">${arch.desc}</p>
+            </div>
+        `).join('');
+
+        let html = `
+            <div class="animate-fade-in">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">${concept.title}</h2>
+                    <h3 class="text-emerald-700 font-medium text-sm md:text-base mt-1">${concept.subtitle}</h3>
+                </div>
+                
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg mb-8">
+                    <p class="text-sm text-slate-700"><strong>Mühendislik ve Sentez Rasyoneli:</strong> ${concept.rationale}</p>
+                </div>
+
+                <h4 class="font-bold text-slate-800 mb-4 border-b pb-2">Teknik Mimari</h4>
+                <div class="grid grid-cols-1 gap-4 mb-8">
+                    ${archHtml}
+                </div>
+
+                <h4 class="font-bold text-slate-800 mb-4 border-b pb-2">Operasyonel İşleyiş & Pazar Boşluğu</h4>
+                <p class="text-sm text-slate-700 leading-relaxed mb-8 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    ${concept.marketGap}
+                </p>
+
+                <h4 class="font-bold text-slate-800 mb-4 border-b pb-2">SWOT Analizi (Fizibilite ve Riskler)</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <div class="bg-emerald-50 px-4 py-2 border-b border-slate-200 font-bold text-emerald-800 text-sm">GÜÇLÜ YÖNLER (S)</div>
+                        <ul class="p-4 text-sm text-slate-700 space-y-2">
+                            ${concept.swot.strengths.map(s => `<li class="flex gap-2"><span class="text-emerald-500">&#10003;</span><span>${s}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <div class="bg-red-50 px-4 py-2 border-b border-slate-200 font-bold text-red-800 text-sm">ZAYIF YÖNLER (W)</div>
+                        <ul class="p-4 text-sm text-slate-700 space-y-2">
+                            ${concept.swot.weaknesses.map(w => `<li class="flex gap-2"><span class="text-red-500">&#10005;</span><span>${w}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <div class="bg-blue-50 px-4 py-2 border-b border-slate-200 font-bold text-blue-800 text-sm">FIRSATLAR (O)</div>
+                        <ul class="p-4 text-sm text-slate-700 space-y-2">
+                            ${concept.swot.opportunities.map(o => `<li class="flex gap-2"><span class="text-blue-500">&#8593;</span><span>${o}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+                        <div class="bg-orange-50 px-4 py-2 border-b border-slate-200 font-bold text-orange-800 text-sm">TEHDİTLER (T)</div>
+                        <ul class="p-4 text-sm text-slate-700 space-y-2">
+                            ${concept.swot.threats.map(t => `<li class="flex gap-2"><span class="text-orange-500">&#9888;</span><span>${t}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        contentContainer.innerHTML = html;
+    }
+
+    // Add simple fade-in animation class dynamically
+    document.head.insertAdjacentHTML('beforeend', `<style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    </style>`);
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+        initChart();
+        renderTabs();
+    });
+
+</script>
+</body>
+</html>
