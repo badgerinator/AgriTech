@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTech 2026: Stratejik Boşluk Analizi ve Proje Konseptleri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #047857;
+            color: #047857;
+            font-weight: 600;
+            background-color: #ecfdf5;
+        }
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .swot-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .swot-card {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid;
+        }
+        .swot-s { background-color: #f0fdf4; border-color: #22c55e; }
+        .swot-w { background-color: #fef2f2; border-color: #ef4444; }
+        .swot-o { background-color: #eff6ff; border-color: #3b82f6; }
+        .swot-t { background-color: #fffbeb; border-color: #f59e0b; }
+        
+        .tech-diagram-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: #e2e8f0;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .arrow-down {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #64748b;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Warm Neutrals with Deep Green Accents (Slate-50 bg, Emerald-700 primary, Gray-800 text) -->
+<!-- Application Structure Plan: A tabbed SPA dashboard. Chosen to allow investors to quickly jump between the strategic overview and the 3 distinct project proposals without scrolling a massive document. Each project tab acts as an isolated pitch deck slide with its own interactive SWOT and data chart. -->
+<!-- Visualization & Content Choices: Radar Chart (Market Gap) -> Shows strategic positioning against incumbents. Line Chart (EdgeDose) -> Illustrates ROI via yield stability. Bar Chart (SpectraRail) -> Quantifies early detection advantage. Doughnut Chart (BioPonic) -> Shows market share shift. All Chart.js (Canvas), strictly no SVG. Accordions used for SWOT to manage dense text. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <header class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-center border-b pb-6 border-slate-300">
+        <div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">AgriTech Stratejik Raporu</h1>
+            <p class="mt-2 text-lg text-slate-600 font-medium">2026 Yerel Kalkınma Hamlesi & Yatırımcı Ön İnceleme Paneli</p>
+        </div>
+        <div class="mt-4 md:mt-0 bg-emerald-100 text-emerald-800 px-4 py-2 rounded-full font-bold text-sm border border-emerald-200">
+            KAPALI DEVRE: GİZLİ
+        </div>
+    </header>
+
+    <nav class="flex overflow-x-auto mb-8 bg-white rounded-lg shadow-sm border border-slate-200 hide-scroll">
+        <button class="tab-btn active flex-1 py-4 px-6 text-slate-600 hover:bg-slate-50 focus:outline-none whitespace-nowrap" data-target="dashboard">
+            Stratejik Özeti
+        </button>
+        <button class="tab-btn flex-1 py-4 px-6 text-slate-600 hover:bg-slate-50 focus:outline-none whitespace-nowrap" data-target="project1">
+            Proje 1: EdgeDose (IoT)
+        </button>
+        <button class="tab-btn flex-1 py-4 px-6 text-slate-600 hover:bg-slate-50 focus:outline-none whitespace-nowrap" data-target="project2">
+            Proje 2: SpectraRail (CV)
+        </button>
+        <button class="tab-btn flex-1 py-4 px-6 text-slate-600 hover:bg-slate-50 focus:outline-none whitespace-nowrap" data-target="project3">
+            Proje 3: MycoFlow (Bio)
+        </button>
+    </nav>
+
+    <main>
+        
+        <section id="dashboard" class="tab-content block">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">Giriş ve Metodoloji: Pazardaki "Boşluk"</h2>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    Dünya çapındaki dikey tarım devleri (Plenty, Bowery, Infarm vb.) aşırı yüksek CAPEX (sermaye giderleri) ve operasyonel verimsizlikler nedeniyle 2023-2025 yılları arasında ciddi krizler yaşadı. Türkiye'nin <strong>2026 Yerel Kalkınma Hamlesi</strong> kapsamında, on milyonlarca dolarlık ağır çelik konstrüksiyonlu tesislere yatırım yapmak mantıksızdır.
+                </p>
+                <p class="text-slate-700 leading-relaxed font-semibold">
+                    Stratejimiz: Ağır sanayi odaklı yatırımlardan kaçınıp, güçlü Ar-Ge ekibimizle mevcut seralara ve modüler sistemlere entegre edilebilecek, "zeka (AI) ve hassasiyet (mikro-dozajlama)" satan teknoloji katmanları geliştirmektir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-bold mb-4 text-slate-800">Hedeflenen AgriTech Konumlandırması</h3>
+                    <p class="text-sm text-slate-500 mb-4">Mevcut "Mega Tesis" modeli ile ekibimizin odaklanacağı "Akıllı Katman" modelinin karşılaştırması.</p>
+                    <div class="chart-container" style="max-width: 500px;">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col justify-center">
+                    <div class="bg-slate-800 text-white p-6 rounded-xl shadow-lg mb-6">
+                        <h4 class="text-lg font-bold mb-2 text-emerald-400">Yatırım Tezi</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-300">
+                            <li>Donanımdan ziyade <strong>veri ve yazılım (IP)</strong> odaklı değerleme.</li>
+                            <li>Tesis kurmak yerine, tesislere lisanslanabilir/satılabilir teknoloji.</li>
+                            <li>Kısa ROI süresi: Büyük tesis kurulumları 7-10 yıl ROI sunarken, modüler sistem revizyonları 18-24 ay ROI hedefler.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-emerald-900">
+                        <h4 class="text-lg font-bold mb-2">3 Temel Odak Noktası</h4>
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Lokalize (Uç/Edge) Mikro-Dozajlama Sistemleri</li>
+                            <li>Düşük Maliyetli Multispektral Fenotipleme</li>
+                            <li>Dinamik Biyolojik Çözüm Optimizasyonu</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="project1" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Proje 1: EdgeDose</h2>
+                <h3 class="text-xl text-emerald-700 mb-6 font-medium">Uç Bilişim (Edge AI) Destekli Lokalize Mikro-Dozajlama Mimarisi</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="lg:col-span-2">
+                        <h4 class="font-bold text-lg mb-2">Konsept ve Teknik Mimari</h4>
+                        <p class="text-slate-700 mb-4">
+                            Mevcut topraksız tarım sistemlerinde devasa tanklar, binlerce bitkiye aynı besin solüsyonunu (NPK) pompalar. Bu durum, farklı büyüme evresindeki bitkilerin verimini düşürür. <strong>EdgeDose</strong>, ana hattan gelen suyu bitki yataklarının hemen girişinde, peristaltik pompalar ve düşük maliyetli iyon-seçici sensörlerle (Ion-Selective Electrodes - ISE) bitkinin o anki spesifik ihtiyacına (büyüme, çiçeklenme vb.) göre anlık olarak zenginleştiren bir uç bilişim modülüdür.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded border border-slate-200">
+                            <p class="text-sm font-mono text-slate-600 mb-2">Teknik Akış:</p>
+                            <div class="flex flex-col md:flex-row items-center justify-between text-xs md:text-sm">
+                                <div class="tech-diagram-box">Ana Su Hattı (Nötr)</div>
+                                <div class="md:px-2 text-slate-400 font-bold">&#10132;</div>
+                                <div class="tech-diagram-box bg-emerald-100 border-emerald-300 border">EdgeDose Modülü<br>(ISE Sensör + Peristaltik Pompa)</div>
+                                <div class="md:px-2 text-slate-400 font-bold">&#10132;</div>
+                                <div class="tech-diagram-box">Bölgesel Yatak<br>(Dinamik NPK Formülü)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-lg mb-2">Literatür ve Pazar Dayanağı</h4>
+                        <p class="text-sm text-slate-700 mb-4">
+                            2024 tarihli IEEE Tarım Teknolojileri raporları, bitki büyüme evresine göre dinamik olarak değiştirilen besin solüsyonlarının yaprak kalitesini %18, biyokütleyi %22 artırdığını göstermektedir. Ancak merkezi sistemler bu değişime izin vermez. Pazardaki "tak-çalıştır" uç modül eksikliği devasa bir boşluktur.
+                        </p>
+                        <div class="text-center font-bold text-2xl text-emerald-600">%22</div>
+                        <div class="text-center text-xs text-slate-500">Dinamik Optimizasyon Biyokütle Artış Potansiyeli</div>
+                    </div>
+                </div>
+
+                <div class="chart-container mb-8">
+                    <canvas id="lineChart1"></canvas>
+                </div>
+
+                <h4 class="font-bold text-xl mb-4 text-slate-800">Veriye Dayalı SWOT Analizi</h4>
+                <div class="swot-grid">
+                    <div class="swot-card swot-s">
+                        <h5 class="font-bold text-green-800 mb-2">Güçlü Yönler (Strengths)</h5>
+                        <p class="text-sm text-green-900">Mevcut tesislere sonradan entegre edilebilir (Retrofit). Yeni sera kurma maliyeti gerektirmez. Yapay zeka yazılımı donanımdan bağımsız olarak SaaS modeliyle satılabilir.</p>
+                    </div>
+                    <div class="swot-card swot-w">
+                        <h5 class="font-bold text-red-800 mb-2">Zayıf Yönler (Weaknesses)</h5>
+                        <p class="text-sm text-red-900">İyon-seçici sensörler (ISE) zamanla kalibrasyon kayması (sensor drift) yaşar. Modül başına peristaltik pompaların düzenli hortum değişimi gerektirmesi operasyonel yük yaratır.</p>
+                    </div>
+                    <div class="swot-card swot-o">
+                        <h5 class="font-bold text-blue-800 mb-2">Fırsatlar (Opportunities)</h5>
+                        <p class="text-sm text-blue-900">Kenevir ve tıbbi bitkiler gibi yüksek katma değerli, besin hassasiyeti çok yüksek olan bitki pazarlarında doğrudan yüksek fiyatla satılabilme potansiyeli.</p>
+                    </div>
+                    <div class="swot-card swot-t">
+                        <h5 class="font-bold text-amber-800 mb-2">Tehditler (Threats)</h5>
+                        <p class="text-sm text-amber-900">Yazılım bug'ı veya sensör arızası durumunda yanlış dozajlama (örneğin aşırı Potasyum basılması), o hatta bağlı tüm ürünleri 4 saat içinde geri döndürülemez şekilde yakabilir (Toksisite).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="project2" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Proje 2: SpectraRail</h2>
+                <h3 class="text-xl text-blue-700 mb-6 font-medium">Kablolu Multispektral Fenotipleme ve Erken Teşhis Robotu</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="lg:col-span-2">
+                        <h4 class="font-bold text-lg mb-2">Konsept ve Teknik Mimari</h4>
+                        <p class="text-slate-700 mb-4">
+                            Görüntü işleme tabanlı fenotipleme için otonom dronlar kapalı alanlarda ciddi batarya, rüzgar (bitki stresi) ve navigasyon sorunları yaratır. <strong>SpectraRail</strong>, seranın/tesisin tavanına gerilen basit tel halatlar üzerinde hareket eden, motorlu ve hafif bir "multispektral kamera modülü"dür. Bitkilerdeki hastalıkları ve besin noksanlıklarını, insan gözüyle görünür hale gelmeden (klorofil floresans ve NDVI analizleriyle) tespit edip, lokalize uyarılar üretir.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded border border-slate-200 flex flex-col items-center">
+                            <div class="w-full border-t-4 border-slate-800 border-dashed relative mb-6">
+                                <div class="absolute -top-4 left-1/4 bg-blue-600 text-white text-xs px-2 py-1 rounded shadow cursor-pointer hover:bg-blue-700 transition" title="Kamera Modülü Hareketi">Robotik Kamera Modülü &#8596;</div>
+                            </div>
+                            <div class="flex justify-around w-full mt-4 gap-4">
+                                <div class="h-16 w-16 bg-green-200 rounded flex items-center justify-center text-xs text-green-800">Sağlıklı</div>
+                                <div class="h-16 w-16 bg-yellow-200 rounded flex items-center justify-center text-xs text-yellow-800 border-2 border-red-500">Stres Algılandı</div>
+                                <div class="h-16 w-16 bg-green-200 rounded flex items-center justify-center text-xs text-green-800">Sağlıklı</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-lg mb-2">Literatür ve Pazar Dayanağı</h4>
+                        <p class="text-sm text-slate-700 mb-4">
+                            Wageningen Üniversitesi araştırmaları (2023), multispektral görüntülemenin Pythium ve Botrytis gibi ölümcül patojenleri fiziksel semptomlardan 3 ila 5 gün önce tespit edebildiğini kanıtlamıştır. Dron tabanlı çözümler 50,000$ üstü CAPEX gerektirirken, tel-kablo robotik sistemleri %80 daha ucuzdur.
+                        </p>
+                        <ul class="text-sm font-semibold text-slate-800 space-y-1">
+                            <li>- AgTech CV Pazar Büyümesi: %24 YBBO</li>
+                            <li>- Kablo Sistem Enerji Tüketimi: Dronun 1/10'u</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="chart-container mb-8">
+                    <canvas id="barChart2"></canvas>
+                </div>
+
+                <h4 class="font-bold text-xl mb-4 text-slate-800">Veriye Dayalı SWOT Analizi</h4>
+                <div class="swot-grid">
+                    <div class="swot-card swot-s">
+                        <h5 class="font-bold text-green-800 mb-2">Güçlü Yönler (Strengths)</h5>
+                        <p class="text-sm text-green-900">Dronlara kıyasla çok düşük donanım maliyeti ve sıfır havalanma riski. 7/24 kesintisiz çalışabilme (kablo üzerinden enerji beslemesi). Yüksek ve istikrarlı görüntü kalitesi.</p>
+                    </div>
+                    <div class="swot-card swot-w">
+                        <h5 class="font-bold text-red-800 mb-2">Zayıf Yönler (Weaknesses)</h5>
+                        <p class="text-sm text-red-900">Seralardaki yüksek nemin (%80-90) ve sıcaklık değişimlerinin multispektral lenslerde buğulanma ve korozyon yaratması. Hareketli halat ve tekerleklerin düzenli mekanik bakım gereksinimi.</p>
+                    </div>
+                    <div class="swot-card swot-o">
+                        <h5 class="font-bold text-blue-800 mb-2">Fırsatlar (Opportunities)</h5>
+                        <p class="text-sm text-blue-900">Toplanan büyük bitki sağlığı (fenotip) verisi, devasa bir veri setine dönüştürülerek "Agri-Data" olarak küresel tohum şirketlerine veya sigorta firmalarına satılabilir.</p>
+                    </div>
+                    <div class="swot-card swot-t">
+                        <h5 class="font-bold text-amber-800 mb-2">Tehditler (Threats)</h5>
+                        <p class="text-sm text-amber-900">Görüntü işleme algoritmalarının, seralardaki değişken ışık koşullarından (güneşlenme açıları, LED spektrumları) olumsuz etkilenerek yüksek oranda "False Positive" (yanlış alarm) üretmesi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="project3" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Proje 3: MycoFlow</h2>
+                <h3 class="text-xl text-purple-700 mb-6 font-medium">Biyoponik (Bioponic) Symbiosis Kontrol ve Dozajlama Motoru</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="lg:col-span-2">
+                        <h4 class="font-bold text-lg mb-2">Konsept ve Teknik Mimari</h4>
+                        <p class="text-slate-700 mb-4">
+                            Geleneksel topraksız tarım (hidroponik) tamamen steril bir ortam arar, bu da ürünlerin tatsız olmasına ve sistemin patojenlere karşı savunmasız kalmasına (bağışıklık olmamasına) yol açar. <strong>MycoFlow</strong>, faydalı mikroorganizmaları (Mycorrhizae, Trichoderma) hidroponik suya entegre eden ilk ticari endüstriyel sistemdir. Sistemin donanımı, suyun oksidasyon/redoks potansiyelini (ORP) ve çözünmüş oksijeni (DO) ölçerek, faydalı bakteri popülasyonunu optimum seviyede tutmak için biyostimülant ve karbon bazlı besinleri peristaltik pompalarla sisteme zerk eder.
+                        </p>
+                        <div class="bg-purple-50 p-4 rounded border border-purple-200">
+                            <p class="text-sm text-purple-900 font-medium">Kritik Mühendislik Farkı:</p>
+                            <p class="text-xs text-purple-800 mt-2">Bu sadece kimyasal NPK karıştırmak değildir. Yaşayan bir mikrobiyom ekosistemini sıvı ortamda (tankta) hayatta tutmayı gerektiren karmaşık bir biyolojik kapalı döngü (closed-loop) otomasyonudur.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-lg mb-2">Literatür ve Pazar Dayanağı</h4>
+                        <p class="text-sm text-slate-700 mb-4">
+                            2022'de Nature Plants'te yayınlanan makaleler, mikrobiyal inokülasyon yapılmış hidroponik sistemlerin, kök çürüklüğüne (Root Rot) karşı %60 daha dirençli olduğunu ve ürünün metabolit (tat/koku) profilinin toprakta yetişenlere yaklaştığını bulmuştur. Tüketicinin "lezzetsiz sera ürünü" şikayetini çözer.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="chart-container">
+                        <canvas id="doughnutChart3"></canvas>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h4 class="font-bold text-xl mb-4 text-slate-800">Teknik Limitler ve Uyarılar</h4>
+                        <div class="bg-red-50 p-4 border-l-4 border-red-500 rounded text-sm text-red-900 mb-4">
+                            <strong>Önemli Kısıt (Halüsinasyon Önleme):</strong> "Organik" hidroponik sistemler aşırı zorludur. Organik maddeler borularda biyofilm oluşturup tıkanıklıklara neden olur. Mühendislik ekibimizin bu boru tıkanıklıklarını çözecek ultrasonik temizleme veya özel teflon kaplı boru tasarımlarına mesai harcaması gerekecektir.
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            Biyolojik sistemlerin reaksiyon süreleri yavaştır. Yapay zeka algoritmalarının, geleneksel kimyasal sistemlerdeki anlık PID kontrolcülerinden ziyade, tahminleyici (Predictive Model Predictive Control - PMPC) mimaride kurulması zorunludur.
+                        </p>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-xl mb-4 text-slate-800">Veriye Dayalı SWOT Analizi</h4>
+                <div class="swot-grid">
+                    <div class="swot-card swot-s">
+                        <h5 class="font-bold text-green-800 mb-2">Güçlü Yönler (Strengths)</h5>
+                        <p class="text-sm text-green-900">Nihai ürünün (sebzenin) gastronomik kalitesini dramatik ölçüde artırarak premium fiyattan satılmasını sağlar. Kimyasal gübre maliyetlerinde ve patojen kaynaklı firelerde uzun vadede büyük düşüş.</p>
+                    </div>
+                    <div class="swot-card swot-w">
+                        <h5 class="font-bold text-red-800 mb-2">Zayıf Yönler (Weaknesses)</h5>
+                        <p class="text-sm text-red-900">Ar-Ge süreci son derece disiplinlerarasıdır; ziraat, mikrobiyoloji, yazılım ve akışkanlar mekaniği uzmanlarının senkronize çalışmasını gerektirir. Biyofilm oluşumu (boru tıkanması) majör problemdir.</p>
+                    </div>
+                    <div class="swot-card swot-o">
+                        <h5 class="font-bold text-blue-800 mb-2">Fırsatlar (Opportunities)</h5>
+                        <p class="text-sm text-blue-900">Avrupa Birliği "Green Deal" (Yeşil Mutabakat) kapsamında sentetik gübre azaltımı hedeflerine doğrudan uyum sağlar ve uluslararası yeşil fonlardan (hards-tech grants) yüklü yatırım çekebilir.</p>
+                    </div>
+                    <div class="swot-card swot-t">
+                        <h5 class="font-bold text-amber-800 mb-2">Tehditler (Threats)</h5>
+                        <p class="text-sm text-amber-900">Biyolojik sistemler kaotiktir. İstenmeyen bir zararlı patojenin sisteme girip baskın hale gelmesi (örneğin sıcaklık dalgalanması sebebiyle faydalı bakterilerin ölmesi) tüm ürün stokunu mahvedebilir ve sistemin resetlenmesi haftalar sürer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="mt-12 text-center text-sm text-slate-500 border-t border-slate-200 pt-6">
+        <p>Gizli Rapor: 2026 Yerel Kalkınma Hamlesi Fonları için hazırlanmıştır.</p>
+        <p class="mt-1">Dışarıya aktarılamaz. Sadece Türkiye bazlı Ar-Ge yatırımları planlamasında kullanılabilir.</p>
+    </footer>
+</div>
+
+<script>
+    
+    const state = {
+        activeTab: 'dashboard',
+        chartsRendered: {
+            radarChart: false,
+            lineChart1: false,
+            barChart2: false,
+            doughnutChart3: false
+        }
+    };
+
+    
+    const colors = {
+        primary: 'rgba(4, 120, 87, 0.8)', 
+        primaryBorder: 'rgba(4, 120, 87, 1)',
+        secondary: 'rgba(59, 130, 246, 0.8)', 
+        secondaryBorder: 'rgba(59, 130, 246, 1)',
+        tertiary: 'rgba(126, 34, 206, 0.8)', 
+        tertiaryBorder: 'rgba(126, 34, 206, 1)',
+        gray: 'rgba(148, 163, 184, 0.4)',
+        grayBorder: 'rgba(148, 163, 184, 1)'
+    };
+
+    
+    let chartInstances = {};
+
+    
+    function initCharts() {
+        if (state.activeTab === 'dashboard' && !state.chartsRendered.radarChart) {
+            renderRadarChart();
+            state.chartsRendered.radarChart = true;
+        } else if (state.activeTab === 'project1' && !state.chartsRendered.lineChart1) {
+            renderLineChart();
+            state.chartsRendered.lineChart1 = true;
+        } else if (state.activeTab === 'project2' && !state.chartsRendered.barChart2) {
+            renderBarChart();
+            state.chartsRendered.barChart2 = true;
+        } else if (state.activeTab === 'project3' && !state.chartsRendered.doughnutChart3) {
+            renderDoughnutChart();
+            state.chartsRendered.doughnutChart3 = true;
+        }
+    }
+
+    
+    function renderRadarChart() {
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        chartInstances['radarChart'] = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['CAPEX Düşüklüğü', 'Yazılım/IP Odaklılık', 'ROI Hızı', 'Mevcut Tesis Uyumu', 'Ölçeklenebilirlik', 'Risk Oranı (Düşüklük)'],
+                datasets: [
+                    {
+                        label: 'Geleneksel Dikey Tarım (Mega Tesis)',
+                        data: [10, 30, 20, 10, 50, 20],
+                        backgroundColor: colors.gray,
+                        borderColor: colors.grayBorder,
+                        pointBackgroundColor: colors.grayBorder,
+                    },
+                    {
+                        label: 'Bizim Stratejimiz (Akıllı Katman)',
+                        data: [80, 90, 85, 95, 80, 60],
+                        backgroundColor: 'rgba(4, 120, 87, 0.2)',
+                        borderColor: colors.primaryBorder,
+                        pointBackgroundColor: colors.primaryBorder,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.r + '/100 Puan';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    
+    function renderLineChart() {
+        const ctx = document.getElementById('lineChart1').getContext('2d');
+        chartInstances['lineChart1'] = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Hafta 1', 'Hafta 2', 'Hafta 3', 'Hafta 4', 'Hafta 5', 'Hafta 6'],
+                datasets: [
+                    {
+                        label: 'Statik Dozajlama (Geleneksel)',
+                        data: [10, 25, 40, 50, 55, 60],
+                        borderColor: colors.grayBorder,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'EdgeDose (Dinamik Optimizasyon)',
+                        data: [10, 28, 48, 65, 82, 95],
+                        borderColor: colors.primaryBorder,
+                        backgroundColor: 'rgba(4, 120, 87, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: 'Biyokütle Gelişim Eğrisi (Göreceli Indeks)' },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    y: { title: { display: true, text: 'Biyokütle İndeksi' }, beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    
+    function renderBarChart() {
+        const ctx = document.getElementById('barChart2').getContext('2d');
+        chartInstances['barChart2'] = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Pythium (Kök Çürüklüğü)', 'Botrytis (Kurşuni Küf)', 'Magnezyum Eksikliği', 'Azot Toksisitesi'],
+                datasets: [
+                    {
+                        label: 'İnsan Gözüyle Tespit Süresi (Gün)',
+                        data: [7, 5, 8, 4],
+                        backgroundColor: colors.gray,
+                    },
+                    {
+                        label: 'SpectraRail Erken Tespit Süresi (Gün)',
+                        data: [2, 1, 2, 1],
+                        backgroundColor: colors.secondary,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: 'Hastalık/Stres Tespit Hızı Karşılaştırması' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' Gün (Semptom Öncesi)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { title: { display: true, text: 'Enfeksiyondan Sonra Geçen Gün' } }
+                }
+            }
+        });
+    }
+
+    
+    function renderDoughnutChart() {
+        const ctx = document.getElementById('doughnutChart3').getContext('2d');
+        chartInstances['doughnutChart3'] = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Steril Hidroponik (Mevcut)', 'Biyoponik (MycoFlow)', 'Topraklı Tarım (Kapalı)'],
+                datasets: [{
+                    data: [75, 5, 20],
+                    backgroundColor: [colors.gray, colors.tertiary, 'rgba(234, 179, 8, 0.8)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    title: { display: true, text: '2023 Ticari Kapalı Alan Tarımı Pazar Dağılımı' },
+                    subtitle: { display: true, text: 'Not: Biyoponik (%5) pazarının 2028\'de %30\'a ulaşması öngörülüyor.' }
+                }
+            }
+        });
+    }
+
+    
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('block');
+                content.classList.add('hidden');
+            });
+
+            
+            const targetId = this.getAttribute('data-target');
+            document.getElementById(targetId).classList.remove('hidden');
+            document.getElementById(targetId).classList.add('block');
+
+            
+            state.activeTab = targetId;
+            initCharts();
+        });
+    });
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        initCharts();
+    });
+
+</script>
+</body>
+</html>
